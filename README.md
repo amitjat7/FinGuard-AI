@@ -36,21 +36,23 @@ FinGuard-AI/
 └── .gitignore                  # Files excluded from GitHub
 ```
 ## How to Run Locally
+
 1. Clone the repository:
 ```text
    git clone https://github.com/YOUR_USERNAME/FinGuard-AI.git
    cd FinGuard-AI
 ```
-2. Install dependencies:
+
+3. Install dependencies:
    npm install
 
-3. Set up Environment Variables:
+4. Set up Environment Variables:
    Create a .env file in the root directory and add the required keys (Supabase, Resend, OCR, etc.).
 
-4. Set up Database:
+5. Set up Database:
    Run the schema.sql script inside your Supabase SQL Editor to create the tables and RLS policies.
 
-5. Start the server:
+6. Start the server:
    npm start
 
 ## Developers

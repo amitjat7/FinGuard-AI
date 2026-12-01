@@ -42,19 +42,22 @@ FinGuard-AI/
    git clone https://github.com/YOUR_USERNAME/FinGuard-AI.git
    cd FinGuard-AI
 ```
-
-3. Install dependencies:
+2. Install dependencies:
+```text
    npm install
-
-4. Set up Environment Variables:
+```
+3. Set up Environment Variables:
+```text
    Create a .env file in the root directory and add the required keys (Supabase, Resend, OCR, etc.).
-
-5. Set up Database:
+```
+4. Set up Database:
+```text
    Run the schema.sql script inside your Supabase SQL Editor to create the tables and RLS policies.
-
-6. Start the server:
+```
+5. Start the server:
+```text
    npm start
-
+```
 ## Developers
 - Amit Choudhary
 - Anisha Baloda

@@ -20,7 +20,7 @@ FinGuard AI is a comprehensive, AI-powered web application designed to manage, a
 - APIs & Integrations: OCR.space, Resend, OmniDimension, Cashfree, Ngrok
 
 ## Directory Structure
-
+```text
 FinGuard-AI/
 │
 ├── public/                     # Frontend Static Assets

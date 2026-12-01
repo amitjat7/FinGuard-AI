@@ -36,7 +36,7 @@ FinGuard-AI/
 └── .gitignore                  # Files excluded from GitHub
 
 ## How to Run Locally
-
+```text
 1. Clone the repository:
    git clone https://github.com/YOUR_USERNAME/FinGuard-AI.git
    cd FinGuard-AI

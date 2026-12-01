@@ -34,7 +34,7 @@ FinGuard-AI/
 ├── package.json                # Project dependencies
 ├── .env                        # Environment variables (Ignored in Git)
 └── .gitignore                  # Files excluded from GitHub
-
+```
 ## How to Run Locally
 1. Clone the repository:
 ```text

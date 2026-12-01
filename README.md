@@ -39,7 +39,7 @@ FinGuard-AI/
 
 1. Clone the repository:
 ```text
-   git clone https://github.com/YOUR_USERNAME/FinGuard-AI.git
+   git clone https://github.com/amitjat7/FinGuard-AI.git
    cd FinGuard-AI
 ```
 2. Install dependencies:

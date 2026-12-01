@@ -35,7 +35,9 @@ FinGuard-AI/
 ├── .env                        # Environment variables (Ignored in Git)
 └── .gitignore                  # Files excluded from GitHub
 
+
 ## Clone the Repository
 ```text
+
 git clone https://github.com/YOUR_USERNAME/FinGuard-AI.git
 cd FinGuard-AI

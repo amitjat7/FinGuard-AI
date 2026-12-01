@@ -40,7 +40,7 @@ FinGuard-AI/
 ```text
    git clone https://github.com/YOUR_USERNAME/FinGuard-AI.git
    cd FinGuard-AI
-
+```
 2. Install dependencies:
    npm install
 

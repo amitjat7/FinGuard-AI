@@ -61,4 +61,3 @@ FinGuard-AI/
 ## Developers
 - Amit Choudhary
 - Anisha Baloda
-- B.Tech Final Year Project

@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>FinGuard AI — Autonomous SaaS Governance, GST ITC & FinOps Audit Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header class="app-header">
+    <div class="nav-container">
+      <div class="nav-left-group">
+        <button id="menu-drawer-toggle" class="hamburger-btn" aria-label="Open Analysis Menu" title="Open Data Science Analysis">
+          <span class="bar bar-top"></span>
+          <span class="bar bar-mid"></span>
+          <span class="bar bar-bot"></span>
+        </button>
+
+        <div class="brand-block">
+          <div class="brand-text">
+            <span class="brand-name">
+              <span class="brand-track">FinGuard</span><span class="brand-flow"> AI</span>
+            </span>
+            <span class="brand-sub">Autonomous SaaS Governance, GST ITC &amp; FinOps Audit Engine</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <!-- Mode Switcher -->
+        <div id="mode-switcher" class="mode-switcher" style="display: none;">
+          <button id="mode-personal-btn" class="mode-btn active" data-mode="personal" title="Personal Mode">
+            <span>Personal</span>
+          </button>
+          <button id="mode-org-btn" class="mode-btn" data-mode="organization" title="Organization Mode">
+            <span>Organization</span>
+          </button>
+        </div>
+
+        <!-- Notification Bell -->
+        <div id="notif-bell-wrap" class="notif-bell-wrap" style="display: none;">
+          <button id="notif-bell-btn" class="notif-bell-btn" aria-label="Notifications" title="Notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+            <span id="notif-badge" class="notif-badge" style="display: none;">0</span>
+          </button>
+          <div id="notif-dropdown" class="notif-dropdown" style="display: none;">
+            <div class="notif-dd-header">
+              <strong>Notifications</strong>
+              <button id="notif-mark-all" class="notif-mark-all">Mark all read</button>
+            </div>
+            <div id="notif-list" class="notif-list"></div>
+          </div>
+        </div>
+
+        <button id="theme-toggle-btn" class="theme-art-btn" aria-label="Toggle Theme" title="Switch Aesthetic Mode">
+          <div class="theme-art-icon sun-art-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </div>
+          <div class="theme-art-icon moon-art-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+        </button>
+
+        <div id="user-profile-container" class="profile-nav" style="display: none;">
+          <div class="avatar-ring-art" id="profile-trigger" title="User Profile & Settings">
+            <img id="header-avatar" src="https://ui-avatars.com/api/?name=User&background=0284c7&color=fff" alt="User Profile">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Data Science & FinOps Drawer -->
+  <div id="analysis-drawer" class="drawer-overlay" style="display: none;">
+    <div class="drawer-panel full-canvas-drawer">
+      <div class="drawer-header">
+        <div class="drawer-header-copy">
+          <div class="ds-pill-badge">FINOPS AUDIT ENGINE</div>
+          <h3>SaaS Governance &amp; GST ITC Intelligence</h3>
+          <p>Statistical Categorization, Portfolio Regression &amp; Expense Concentration Vectors</p>
+        </div>
+        <button class="drawer-close-large" onclick="closeDrawer()" title="Close Data Science View">&times;</button>
+      </div>
+
+      <div class="drawer-body">
+        <div id="drawer-auth-view" style="display: none;">
+          <div class="stat-highlight-box">
+            <div class="stat-item">
+              <span class="stat-label">Total Monthly Runway Outflow</span>
+              <strong id="drawer-total-burn">₹0</strong>
+              <small id="drawer-total-burn-usd" class="stat-usd-sub">~$0 USD</small>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Concentration Gini Index</span>
+              <strong id="drawer-risk-metric">Well Balanced</strong>
+              <small class="text-subdued">Risk Variance Metric</small>
+            </div>
+          </div>
+
+          <div class="chart-section">
+            <h4>Vectorized Category Distribution</h4>
+            <div class="canvas-holder">
+              <canvas id="categoryChart" width="340" height="220"></canvas>
+            </div>
+          </div>
+
+          <div class="drawer-breakdown-list">
+            <h4>Category Share Ratios</h4>
+            <div id="drawer-category-rows"></div>
+          </div>
+
+          <!-- GST ITC Loss Box -->
+          <div class="gst-itc-box" id="gst-itc-box" style="display: none;">
+            <div class="gst-itc-header">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <strong>GST ITC Leakage Alert</strong>
+            </div>
+            <p id="gst-itc-message" class="gst-itc-msg">Estimating 18% ITC loss...</p>
+          </div>
+
+          <!-- Gini meter -->
+          <div class="gini-meter-box">
+            <h4>Portfolio Concentration (Gini)</h4>
+            <div class="gini-track">
+              <div id="gini-fill" class="gini-fill"></div>
+            </div>
+            <div class="gini-labels">
+              <span>Diversified</span>
+              <span>Concentrated</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="drawer-guest-view" class="drawer-guest-card">
+          <div class="lock-symbol-box">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h4>FinOps Spend Models Locked</h4>
+          <p>Sign in to unlock algorithmic waste detection, categorical runway regression, GST ITC audit, and mathematical portfolio analysis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Viewport -->
+  <main class="page-viewport">
+
+    <div id="initial-page-loader" class="page-init-loader">
+      <div class="main-spinner"></div>
+    </div>
+
+    <!-- Landing Auth Card -->
+    <section id="auth-section" class="auth-wrapper" style="display: none;">
+      <div class="auth-panel">
+        <div class="auth-badge">Autonomous SaaS Governance Engine</div>
+        <h1 class="landing-main-title">
+          <span class="brand-track">FinGuard</span><span class="brand-flow"> AI</span>
+        </h1>
+        <h2 class="landing-sub-title">Autonomous SaaS Governance, GST ITC &amp; FinOps Audit Engine</h2>
+        <p class="landing-desc">Autonomous SaaS leakage auditing, OCR financial token ingestion, GST ITC tracking, budget cap enforcement, currency normalization, and proactive renewal safeguards.</p>
+
+        <div class="auth-line"></div>
+
+        <div class="auth-buttons-group">
+          <button id="google-login-btn" class="google-auth-btn">
+            <svg class="g-svg" viewBox="0 0 24 24">
+              <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+              <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+              <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+              <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+            </svg>
+            <span class="btn-text-content">Continue with Google</span>
+            <div class="micro-spinner spinner-dark inline-btn-spinner" style="display: none;"></div>
+          </button>
+
+          <div class="auth-or-separator">
+            <span class="or-line"></span>
+            <span class="or-label">OR</span>
+            <span class="or-line"></span>
+          </div>
+
+          <button id="github-login-btn" class="github-auth-btn">
+            <svg class="gh-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+            </svg>
+            <span class="btn-text-content">Continue with GitHub</span>
+            <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+          </button>
+        </div>
+
+        <div class="landing-dev-footer">
+          <div class="dev-tag-bubble">
+            <span class="pulse-dot"></span>
+            <span class="dev-meta">
+              <em>Project Development</em> • Developers:
+              <strong class="dev-names-black">AMIT CHOUDHARY</strong> &amp; <strong class="dev-names-black">ANISHA BALODA</strong>
+            </span>
+          </div>
+        </div>
+
+        <div class="footer-legal-links" style="margin-top: 18px;">
+          <a href="#" onclick="openLegalModal('privacy')">Privacy Policy</a>
+          <span class="sep">•</span>
+          <a href="#" onclick="openLegalModal('terms')">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Operational Dashboard -->
+    <section id="app-section" style="display: none;">
+
+      <!-- Org verified banner -->
+      <div id="org-verified-banner" class="org-verified-banner" style="display: none;">
+        <div class="ovb-left">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span id="org-verified-text">Workspace: ENTERPRISE_VERIFIED</span>
+        </div>
+        <div class="ovb-right">
+          <span id="org-wallet-text">Wallet: ₹0.00</span>
+          <button id="kyb-start-btn" class="btn-kyb" style="display: none;">Verify Workspace (₹10)</button>
+        </div>
+      </div>
+
+      <!-- KPI Grid -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label">Total Monthly Expense</span>
+          <div id="kpi-burn" class="kpi-number">₹0</div>
+          <span id="kpi-burn-sub" class="kpi-sub status-neutral">Normalized across INR &amp; USD</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Active Subscriptions</span>
+          <div id="kpi-count" class="kpi-number">0</div>
+          <span class="kpi-sub status-info">Saved Contracts</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">Upcoming Renewals (7 Days)</span>
+          <div id="kpi-alerts" class="kpi-number">0</div>
+          <span class="kpi-sub status-warn">Action Recommended</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label">GST ITC Loss / Month</span>
+          <div id="kpi-itc" class="kpi-number">₹0</div>
+          <span class="kpi-sub status-danger">Missing GSTIN Vendors</span>
+        </div>
+      </div>
+
+      <!-- Budget tracker (personal budget) -->
+      <div class="panel-box budget-track-box" id="budget-track-box">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h3>Monthly Budget Tracker</h3>
+            <p>How much you have spent against your self-declared budget.</p>
+          </div>
+          <span id="budget-summary" class="budget-summary">₹0 / ₹0</span>
+        </div>
+        <div class="budget-track">
+          <div id="budget-fill" class="budget-fill" style="width: 0%;"></div>
+        </div>
+        <div class="budget-labels">
+          <span>Spent: <strong id="budget-spent">₹0</strong></span>
+          <span>Limit: <strong id="budget-limit">₹0</strong></span>
+        </div>
+      </div>
+
+      <!-- Categories Track -->
+      <div class="panel-box">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h3>Expense Categories Breakdown</h3>
+            <p>Clean view showing budget distribution across Cloud, Developer Tools, and Productivity.</p>
+          </div>
+          <button id="open-manual-btn" class="btn-action-light">
+            <span class="btn-text-content">+ Add Manually</span>
+            <div class="micro-spinner spinner-theme-contrast inline-btn-spinner" style="display: none;"></div>
+          </button>
+        </div>
+
+        <div class="analytics-track">
+          <div id="bar-cloud" class="track-segment seg-cloud" style="width: 0%;"></div>
+          <div id="bar-dev" class="track-segment seg-dev" style="width: 0%;"></div>
+          <div id="bar-prod" class="track-segment seg-prod" style="width: 0%;"></div>
+          <div id="bar-ent" class="track-segment seg-ent" style="width: 0%;"></div>
+          <div id="bar-gen" class="track-segment seg-gen" style="width: 100%;"></div>
+        </div>
+
+        <div class="analytics-legend-row">
+          <span class="leg-item"><span class="leg-dot seg-cloud"></span> Cloud: <strong id="pct-cloud">0%</strong></span>
+          <span class="leg-item"><span class="leg-dot seg-dev"></span> Dev Tools: <strong id="pct-dev">0%</strong></span>
+          <span class="leg-item"><span class="leg-dot seg-prod"></span> Productivity: <strong id="pct-prod">0%</strong></span>
+          <span class="leg-item"><span class="leg-dot seg-ent"></span> Entertainment: <strong id="pct-ent">0%</strong></span>
+          <span class="leg-item"><span class="leg-dot seg-gen"></span> General: <strong id="pct-gen">100%</strong></span>
+        </div>
+      </div>
+
+      <!-- ===== FINGUARD ANALYTICS: 4 CHARTS ===== -->
+      <div class="charts-panel panel-box">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <h3>FinGuard Analytics Dashboard</h3>
+            <p>Department spend, budget vs actual, FinOps risk, and AI savings projection.</p>
+          </div>
+          <div class="charts-toolbar">
+            <button id="export-all-charts-btn" class="btn-action-light" title="Download all charts as PNG">
+              <span class="btn-text-content">Export All (PNG)</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h4>Department Spend Share</h4>
+              <button class="chart-export-btn" data-chart="deptDonut" title="Export PNG">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="chart-canvas-holder">
+              <canvas id="deptDonutChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h4>Budget vs Actual vs Blocked</h4>
+              <button class="chart-export-btn" data-chart="budgetBar" title="Export PNG">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="chart-canvas-holder">
+              <canvas id="budgetBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h4>FinOps &amp; GST Risk Breakdown</h4>
+              <button class="chart-export-btn" data-chart="riskBar" title="Export PNG">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="chart-canvas-holder">
+              <canvas id="riskBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-card-head">
+              <h4>6-Month Savings Projection</h4>
+              <button class="chart-export-btn" data-chart="savingsLine" title="Export PNG">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+              </button>
+            </div>
+            <div class="chart-canvas-holder">
+              <canvas id="savingsLineChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== BANK RECONCILER + GST AUDIT ===== -->
+      <div class="dual-panel-grid">
+        <div class="panel-box">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h3>Bank Statement Ghost-Charge Reconciler</h3>
+              <p>Upload a bank CSV to detect Shadow IT charges not registered here.</p>
+            </div>
+            <button id="open-bank-recon-btn" class="btn-action-light">
+              <span class="btn-text-content">Upload Bank CSV</span>
+            </button>
+          </div>
+          <div id="bank-recon-result" class="bank-recon-result" style="display: none;">
+            <div class="recon-stats-row">
+              <div class="recon-stat"><span>Total Rows</span><strong id="recon-total">0</strong></div>
+              <div class="recon-stat"><span>Matched</span><strong id="recon-matched" class="status-success">0</strong></div>
+              <div class="recon-stat"><span>Ghosts</span><strong id="recon-ghost" class="status-danger">0</strong></div>
+            </div>
+            <div id="recon-ghost-list" class="recon-ghost-list"></div>
+          </div>
+          <div id="bank-recon-empty" class="recon-empty">
+            <p>No bank statement uploaded yet.</p>
+          </div>
+        </div>
+
+        <div class="panel-box">
+          <div class="panel-header">
+            <div class="panel-title-group">
+              <h3>FinOps &amp; GST Audit Insights</h3>
+              <p>Live detection of duplicate, idle, price-hike, and missing-GSTIN risks.</p>
+            </div>
+            <button id="refresh-audit-btn" class="btn-action-light">Refresh</button>
+          </div>
+          <div id="audit-insights-list" class="audit-insights-list">
+            <p class="text-subdued">Run an audit to surface insights.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Place Expandable Dropzone -->
+      <div id="drop-zone" class="upload-dropzone in-place-container">
+        <input type="file" id="receipt-input" accept="image/*,application/pdf" multiple style="display: none;">
+        <input type="file" id="camera-input" accept="image/*" capture="environment" style="display: none;">
+
+        <div id="drop-static-view" class="drop-ui-content">
+          <div class="dropzone-action-triggers">
+            <button type="button" class="drop-action-circle" onclick="document.getElementById('receipt-input').click()" title="Batch Upload Files (Max 5 files / 5MB each)">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+            </button>
+            <button type="button" class="drop-action-circle camera-trigger" onclick="document.getElementById('camera-input').click()" title="Capture Physical Bill via Camera">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </button>
+          </div>
+          <h4>Drop Billing Files or Capture Bill via Camera</h4>
+          <p>Batch process up to 5 files (Max 5MB each). Supports GST Invoices, International SaaS, PDFs, PNG &amp; JPG.</p>
+        </div>
+
+        <div id="ingest-progress-view" class="upload-progress-state in-place-expanded" style="display: none;">
+          <div class="ingest-preview-container">
+            <div id="ingest-thumb-box" class="ingest-thumb-box pulse-glow">
+              <svg id="preview-fallback-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              <img id="ingest-live-thumb" src="" alt="Thumbnail" style="display: none;">
+            </div>
+
+            <div class="ingest-meta-details">
+              <span id="ingest-filename-label" class="truncated-filename">Batch Ingestion Queue...</span>
+              <p id="ingest-status-text" class="ingest-status-caption">Enhancing contrast &amp; auditing financial tokens...</p>
+            </div>
+          </div>
+
+          <div class="meter-bar-track">
+            <div id="meter-bar-fill" class="meter-bar-fill" style="width: 0%;"></div>
+          </div>
+          <span id="realtime-percent" class="realtime-percent-text">0%</span>
+        </div>
+      </div>
+
+      <!-- Registry Table -->
+      <div class="table-card">
+        <div class="table-scroll">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>Service / Vendor</th>
+                <th>Cost</th>
+                <th>Category</th>
+                <th>Dept</th>
+                <th>Cycle</th>
+                <th>Next Renewal</th>
+                <th>GSTIN</th>
+                <th>Status</th>
+                <th style="text-align: right;">Operations</th>
+              </tr>
+            </thead>
+            <tbody id="subscriptions-body">
+              <tr>
+                <td colspan="9" class="empty-state-cell">No active invoices found. Upload a receipt above to begin auditing.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <footer class="dashboard-footer-credits">
+        <p class="brand-line">
+          <span class="brand-track">FinGuard</span><span class="brand-flow"> AI</span> — Autonomous SaaS Governance, GST ITC &amp; FinOps Audit Engine
+        </p>
+        <div class="dev-line">
+          <em>Project Development</em> • Developers:
+          <strong class="dev-names-black">AMIT CHOUDHARY</strong> &amp; <strong class="dev-names-black">ANISHA BALODA</strong>
+        </div>
+        <div class="footer-legal-links">
+          <a href="#" onclick="openLegalModal('privacy')">Privacy Policy</a>
+          <span class="sep">•</span>
+          <a href="#" onclick="openLegalModal('terms')">Terms &amp; Conditions</a>
+        </div>
+      </footer>
+
+    </section>
+  </main>
+
+  <!-- Agent Modal (intact) -->
+  <div id="agent-modal" class="modal-overlay" style="display: none; z-index: 330;">
+    <div class="modal-box agent-modal-box">
+      <div class="modal-top">
+        <div class="carousel-header-copy">
+          <span class="carousel-step-tag">Autonomous Action Agent</span>
+          <h3 id="agent-vendor-title">Target: Vendor Name</h3>
+        </div>
+        <button class="modal-dismiss" onclick="closeAgentModal()">&times;</button>
+      </div>
+
+      <div class="agent-summary-strip">
+        <div class="agent-stat-pill">
+          <span>Amount Due</span>
+          <strong id="agent-amount-pill">₹0</strong>
+        </div>
+        <div class="agent-stat-pill">
+          <span>Renewal Date</span>
+          <strong id="agent-date-pill">2026-10-21</strong>
+        </div>
+      </div>
+
+      <div class="agent-tabs-header">
+        <button type="button" class="agent-tab-btn active" id="tab-email-btn" onclick="switchAgentTab('email')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Auto Email Agent</span>
+        </button>
+        <button type="button" class="agent-tab-btn" id="tab-call-btn" onclick="switchAgentTab('call')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Omnidimension Voice Call</span>
+        </button>
+      </div>
+
+      <div id="agent-email-view" class="agent-tab-content">
+        <p class="agent-desc-text">Dispatches a structured dispute &amp; cancellation notice to your registered email via Resend API, with APPROVE/BLOCK action links.</p>
+
+        <div class="agent-preview-box">
+          <div class="mail-header-row">
+            <span class="mail-label">Recipient:</span>
+            <span id="agent-email-recipient" class="mail-value">user@example.com</span>
+          </div>
+          <div class="mail-header-row">
+            <span class="mail-label">Subject:</span>
+            <span id="agent-email-subject" class="mail-value">Renewal Alert</span>
+          </div>
+          <div class="mail-body-preview" id="agent-email-body-text">
+            Generating template...
+          </div>
+        </div>
+
+        <div class="dialog-actions-row" style="margin-top: 18px;">
+          <button type="button" id="trigger-agent-email-btn" class="btn-primary-action" onclick="executeAgentEmailTrigger()">
+            <span class="btn-text-content">Dispatch Resend Alert Email</span>
+            <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+          </button>
+        </div>
+      </div>
+
+      <div id="agent-call-view" class="agent-tab-content" style="display: none;">
+        <p class="agent-desc-text">Places an autonomous voice agent telephone call to your verified phone number using Omnidimension Voice API.</p>
+
+        <div class="form-item" style="margin: 16px 0;">
+          <label class="field-label">Target Mobile Number (With Country Code)</label>
+          <input type="text" id="agent-call-number-input" class="text-input" placeholder="+919876543210">
+        </div>
+
+        <div class="voice-sim-panel">
+          <div class="voice-wave-ring">
+            <div class="wave-circle"></div>
+            <div class="wave-circle"></div>
+          </div>
+          <span class="voice-state-text" id="voice-agent-state">AI Voice Agent Ready</span>
+        </div>
+
+        <div class="dialog-actions-row" style="margin-top: 18px;">
+          <button type="button" id="trigger-agent-call-btn" class="btn-primary-action" style="background-color: var(--success);" onclick="executeAgentCallTrigger()">
+            <span class="btn-text-content">Place Omnidimension AI Call</span>
+            <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Carousel modal (intact) -->
+  <div id="carousel-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-box carousel-modal-box">
+      <div class="modal-top">
+        <div class="carousel-header-copy">
+          <span class="carousel-step-tag" id="carousel-step-indicator">Reviewing Incomplete Bill 1 of 1</span>
+          <h3 id="carousel-file-name">Document.pdf</h3>
+        </div>
+        <button class="modal-dismiss" onclick="closeCarousel()">&times;</button>
+      </div>
+
+      <div class="carousel-notice-strip">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+        <span>OCR auto-filled detected values. Please verify or complete the highlighted fields.</span>
+      </div>
+
+      <form id="carousel-form" class="clean-form">
+        <div class="form-item">
+          <label class="field-label">Service / Vendor Name <span id="tag-vendor" class="field-ocr-tag"></span></label>
+          <input type="text" id="carousel-vendor" class="text-input" required placeholder="e.g. AWS, GitHub, Netflix">
+        </div>
+
+        <div class="form-columns">
+          <div class="form-item">
+            <label class="field-label">Cost / Amount <span id="tag-amount" class="field-ocr-tag"></span></label>
+            <input type="number" step="0.01" id="carousel-amount" class="text-input" required placeholder="0.00">
+          </div>
+          <div class="form-item">
+            <label class="field-label">Currency</label>
+            <select id="carousel-currency" class="select-input">
+              <option value="INR">INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-columns">
+          <div class="form-item">
+            <label class="field-label">Category</label>
+            <select id="carousel-category" class="select-input">
+              <option value="General">General</option>
+              <option value="Cloud / Infrastructure">Cloud / Infrastructure</option>
+              <option value="Developer Tools">Developer Tools</option>
+              <option value="Productivity">Productivity</option>
+              <option value="Entertainment">Entertainment</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label class="field-label">Billing Frequency</label>
+            <select id="carousel-cycle" class="select-input">
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+              <option value="quarterly">Quarterly</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-item">
+          <label class="field-label">Next Renewal Date <span id="tag-date" class="field-ocr-tag"></span></label>
+          <input type="date" id="carousel-renewal" class="text-input" required>
+        </div>
+
+        <div class="form-item">
+          <label class="field-label">Vendor GSTIN (Optional) <span id="tag-gstin" class="field-ocr-tag"></span></label>
+          <input type="text" id="carousel-gstin" class="text-input" placeholder="e.g. 27AABCT1332L1ZV">
+        </div>
+
+        <div class="dialog-actions-row">
+          <button type="button" class="btn-secondary-action" onclick="skipCurrentCarouselItem()">Skip File</button>
+          <button type="submit" id="carousel-save-btn" class="btn-primary-action">
+            <span class="btn-text-content">Save &amp; Next Bill →</span>
+            <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manual Add / Edit modal -->
+  <div id="manual-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modal-form-title">Subscription Entry</h3>
+        <button class="modal-dismiss" onclick="document.getElementById('manual-modal').style.display='none'">&times;</button>
+      </div>
+      <form id="subscription-form" class="clean-form">
+        <input type="hidden" id="edit-subscription-id" value="">
+        <div class="form-item">
+          <label class="field-label">Service / Vendor Name</label>
+          <input type="text" id="vendor-name" class="text-input" required placeholder="e.g. AWS, GitHub, Netflix">
+        </div>
+        <div class="form-columns">
+          <div class="form-item">
+            <label class="field-label">Cost / Amount</label>
+            <input type="number" step="0.01" id="amount" class="text-input" required placeholder="0.00">
+          </div>
+          <div class="form-item">
+            <label class="field-label">Currency</label>
+            <select id="currency" class="select-input">
+              <option value="INR">INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-columns">
+          <div class="form-item">
+            <label class="field-label">Category</label>
+            <select id="category" class="select-input">
+              <option value="General">General</option>
+              <option value="Cloud / Infrastructure">Cloud / Infrastructure</option>
+              <option value="Developer Tools">Developer Tools</option>
+              <option value="Productivity">Productivity</option>
+              <option value="Entertainment">Entertainment</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label class="field-label">Billing Frequency</label>
+            <select id="billing-cycle" class="select-input">
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+              <option value="quarterly">Quarterly</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-columns">
+          <div class="form-item">
+            <label class="field-label">Department</label>
+            <select id="department" class="select-input">
+              <option value="General">General</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Design">Design</option>
+              <option value="Marketing">Marketing</option>
+              <option value="Operations">Operations</option>
+              <option value="Finance">Finance</option>
+            </select>
+          </div>
+          <div class="form-item">
+            <label class="field-label">Vendor GSTIN (Optional)</label>
+            <input type="text" id="vendor-gstin" class="text-input" placeholder="e.g. 27AABCT1332L1ZV">
+          </div>
+        </div>
+        <div class="form-columns">
+          <div class="form-item">
+            <label class="field-label">Total Seats</label>
+            <input type="number" id="seats" class="text-input" value="1" min="1">
+          </div>
+          <div class="form-item">
+            <label class="field-label">Active Seats</label>
+            <input type="number" id="active-seats" class="text-input" value="1" min="0">
+          </div>
+        </div>
+        <div class="form-item">
+          <label class="field-label">Next Renewal Date</label>
+          <input type="date" id="renewal-date" class="text-input" required>
+        </div>
+        <div class="dialog-actions-row">
+          <button type="button" class="btn-secondary-action" onclick="document.getElementById('manual-modal').style.display='none'">Cancel</button>
+          <button type="submit" id="save-subscription-btn" class="btn-primary-action">
+            <span class="btn-text-content">Save Subscription</span>
+            <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== NAYA: Cashfree Mock Checkout Modal ===== -->
+  <div id="cashfree-modal" class="modal-overlay" style="display: none; z-index: 360;">
+    <div class="modal-box cashfree-modal-box">
+      <div class="cashfree-brand-strip">
+        <div class="cf-brand-left">
+          <div class="cf-logo-badge">CF</div>
+          <div>
+            <strong>Cashfree Payments</strong>
+            <span class="cf-sandbox-tag">SANDBOX</span>
+          </div>
+        </div>
+        <button class="modal-dismiss" onclick="closeCashfreeModal()">&times;</button>
+      </div>
+
+      <div class="cf-summary-box">
+        <div class="cf-summary-row">
+          <span>Merchant</span>
+          <strong>FinGuard AI</strong>
+        </div>
+        <div class="cf-summary-row">
+          <span>Purpose</span>
+          <strong>KYB Workspace Verification</strong>
+        </div>
+        <div class="cf-summary-row cf-amount-row">
+          <span>Amount</span>
+          <strong id="cf-amount">₹10.00</strong>
+        </div>
+        <div class="cf-summary-row">
+          <span>Order ID</span>
+          <code id="cf-order-id">—</code>
+        </div>
+      </div>
+
+      <div class="cf-payment-methods">
+        <p class="cf-method-label">Select Payment Method</p>
+        <label class="cf-method-option active">
+          <input type="radio" name="cf-method" value="upi" checked>
+          <div class="cf-method-content">
+            <span class="cf-method-icon">UPI</span>
+            <div>
+              <strong>UPI / QR</strong>
+              <small>Google Pay, PhonePe, Paytm</small>
+            </div>
+          </div>
+        </label>
+        <label class="cf-method-option">
+          <input type="radio" name="cf-method" value="card">
+          <div class="cf-method-content">
+            <span class="cf-method-icon">CARD</span>
+            <div>
+              <strong>Debit / Credit Card</strong>
+              <small>Visa, Mastercard, RuPay</small>
+            </div>
+          </div>
+        </label>
+        <label class="cf-method-option">
+          <input type="radio" name="cf-method" value="netbanking">
+          <div class="cf-method-content">
+            <span class="cf-method-icon">NB</span>
+            <div>
+              <strong>Net Banking</strong>
+              <small>All major Indian banks</small>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <div class="cf-disclaimer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>This is a sandbox simulation. No real charge will be made. Test mode only.</span>
+      </div>
+
+      <div class="dialog-actions-row" style="margin-top: 18px;">
+        <button type="button" class="btn-secondary-action" onclick="closeCashfreeModal()">Cancel</button>
+        <button type="button" id="cf-pay-btn" class="btn-primary-action" onclick="executeCashfreePayment()">
+          <span class="btn-text-content">Pay ₹10.00</span>
+          <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAYA: Cashfree Success Modal ===== -->
+  <div id="cashfree-success-modal" class="modal-overlay" style="display: none; z-index: 361;">
+    <div class="modal-box modal-box-sm cashfree-success-box">
+      <div class="cf-success-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h3>Payment Successful</h3>
+      <p class="text-subdued">Your workspace is now <strong>ENTERPRISE_VERIFIED</strong>.</p>
+      <div class="cf-success-details">
+        <div><span>Order ID</span><strong id="cf-success-order">—</strong></div>
+        <div><span>Amount Paid</span><strong>₹10.00</strong></div>
+        <div><span>Wallet Credit</span><strong class="status-success">+₹10.00</strong></div>
+        <div><span>Receipt</span><strong>Emailed via Resend</strong></div>
+      </div>
+      <div class="dialog-actions-row" style="justify-content: center;">
+        <button type="button" class="btn-primary-action" onclick="closeCashfreeSuccess()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== NAYA: Bank Recon Upload Modal ===== -->
+  <div id="bank-recon-modal" class="modal-overlay" style="display: none; z-index: 355;">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Bank Statement Ghost-Charge Reconciler</h3>
+        <button class="modal-dismiss" onclick="closeBankReconModal()">&times;</button>
+      </div>
+      <p class="text-subdued" style="margin-bottom: 14px; font-size: 13px;">
+        Upload a CSV with columns: <code>date, narration, debit</code>. FinGuard will cross-match against your registered subscriptions to flag Shadow IT charges.
+      </p>
+      <div class="bank-upload-box" id="bank-upload-box">
+        <input type="file" id="bank-csv-input" accept=".csv" style="display: none;">
+        <div class="bank-upload-inner" onclick="document.getElementById('bank-csv-input').click()">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          <p>Click to select bank statement CSV</p>
+          <small id="bank-file-label">No file selected</small>
+        </div>
+      </div>
+      <div class="dialog-actions-row" style="margin-top: 18px;">
+        <button type="button" class="btn-secondary-action" onclick="closeBankReconModal()">Cancel</button>
+        <button type="button" id="bank-upload-btn" class="btn-primary-action" onclick="executeBankReconcile()">
+          <span class="btn-text-content">Run Reconciler</span>
+          <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal (intact) -->
+  <div id="delete-confirm-modal" class="modal-overlay" style="display: none; z-index: 340;">
+    <div class="modal-box modal-box-sm delete-dialog-box">
+      <div class="warn-icon-bubble">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"></polyline>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+        </svg>
+      </div>
+      <h3 id="delete-vendor-title">Delete Subscription?</h3>
+      <p>This record will be permanently erased from your database registry.</p>
+      <div class="dialog-actions-row" style="justify-content: center; gap: 12px; margin-top: 20px;">
+        <button type="button" class="btn-secondary-action" onclick="closeDeleteModal()">Cancel</button>
+        <button type="button" id="execute-delete-btn" class="btn-danger-action">
+          <span class="btn-text-content">Yes, Delete</span>
+          <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Modal (intact + budget field) -->
+  <div id="profile-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-box fluid-anim-box">
+      <div class="modal-top">
+        <h3>User Profile &amp; Settings</h3>
+        <button class="modal-dismiss" onclick="closeProfileModal()">&times;</button>
+      </div>
+      <div class="modal-content-body">
+        <div class="profile-card-inline">
+          <div class="avatar-edit-container">
+            <img id="modal-avatar-preview" src="" alt="Profile Avatar">
+            <label for="avatar-file-input" class="avatar-edit-btn" title="Change Photo (Max 500KB)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
+              </svg>
+            </label>
+            <input type="file" id="avatar-file-input" accept="image/jpeg,image/jpg,image/png" style="display: none;">
+          </div>
+
+          <div class="profile-fields">
+            <label class="field-label">Registered Email</label>
+            <input type="text" id="profile-email-input" class="text-input input-disabled" disabled>
+            <label class="field-label" style="margin-top: 8px;">Display Name</label>
+            <input type="text" id="profile-name-input" class="text-input" placeholder="Enter Full Name">
+            <label class="field-label" style="margin-top: 8px;">Phone Number (For AI Voice Calls)</label>
+            <input type="text" id="profile-phone-input" class="text-input" placeholder="+919876543210">
+            <label class="field-label" style="margin-top: 8px;">Monthly Budget (₹)</label>
+            <input type="number" id="profile-budget-input" class="text-input" placeholder="e.g. 50000" min="0" step="100">
+          </div>
+        </div>
+
+        <div class="avatar-quick-actions">
+          <button id="view-avatar-full-btn" class="btn-micro-action" title="View Full Resolution">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            <span>View Full Photo</span>
+          </button>
+        </div>
+
+        <div class="security-notice-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+          </svg>
+          <p>Your verified phone number is used exclusively by the AI Voice Engine to deliver urgent renewal notifications.</p>
+        </div>
+        <!-- NAYA: Audit Logs / Security Section -->
+<div class="security-audit-section" style="margin-top: 20px; border-top: 1px solid var(--border-subtle); padding-top: 15px;">
+  <h4 style="font-size: 13px; font-weight: 700; margin-bottom: 10px; color: var(--text-main);">Recent Activity (Security Audit)</h4>
+  <div id="audit-logs-container" style="max-height: 120px; overflow-y: auto; font-size: 11px; color: var(--text-muted); background: var(--bg-surface-elevated); padding: 10px; border-radius: 8px; border: 1px solid var(--border-subtle);">
+    <p style="text-align: center;">Loading activities...</p>
+  </div>
+</div>
+
+        <div class="profile-action-btns">
+          <button id="save-profile-btn" class="btn-primary-action btn-disabled" disabled>
+            <span class="btn-text-content">Save Profile Changes</span>
+            <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+          </button>
+          <button id="initiate-logout-btn" class="btn-danger-outline">Sign Out Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal (intact) -->
+  <div id="avatar-lightbox-modal" class="modal-overlay" style="display: none; z-index: 350;">
+    <div class="lightbox-dialog">
+      <button class="lightbox-close" onclick="closeAvatarLightbox()">&times;</button>
+      <img id="lightbox-img" src="" alt="Full Avatar">
+    </div>
+  </div>
+
+  <!-- Legal Modal (intact) -->
+  <div id="legal-modal" class="modal-overlay" style="display: none; z-index: 320;">
+    <div class="modal-box legal-modal-box">
+      <div class="modal-top">
+        <h3 id="legal-modal-title">Institutional Privacy Policy</h3>
+        <button class="modal-dismiss" onclick="closeLegalModal()">&times;</button>
+      </div>
+      <div id="legal-modal-content" class="legal-text-scroll"></div>
+      <div class="dialog-actions-row">
+        <button class="btn-secondary-action" onclick="closeLegalModal()">Close Document</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logout Modal (intact) -->
+  <div id="logout-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-box modal-box-sm">
+      <div id="logout-confirm-view" class="logout-panel-center">
+        <div class="warn-icon-bubble">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+        </div>
+        <h3>Sign Out</h3>
+        <p>Are you sure you want to sign out? Your saved subscriptions remain secure in the database.</p>
+        <div class="dialog-actions-row">
+          <button class="btn-secondary-action" onclick="document.getElementById('logout-modal').style.display='none'">Cancel</button>
+          <button id="confirm-logout-btn" class="btn-danger-action">
+            <span class="btn-text-content">Confirm Sign Out</span>
+            <div class="micro-spinner spinner-white inline-btn-spinner" style="display: none;"></div>
+          </button>
+        </div>
+      </div>
+
+      <div id="logout-countdown-view" class="logout-panel-center" style="display: none;">
+        <div class="bubble-loader-box">
+          <span class="bubble-dot"></span>
+          <span class="bubble-dot"></span>
+          <span class="bubble-dot"></span>
+        </div>
+        <h4 style="margin-top: 16px;">Signing Out...</h4>
+        <p class="text-subdued">Terminating secure session tokens</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Corporate Toast -->
+  <div id="toast" class="corporate-toast" role="alert">
+    <div class="toast-indicator" id="toast-indicator"></div>
+    <div class="toast-content">
+      <span class="toast-brand">FinGuard System</span>
+      <p id="toast-message" class="toast-text">Operation completed successfully.</p>
+    </div>
+  </div>
+  <!-- ========================================== -->
+  <!-- NAYA FEATURE: AI CFO CHATBOT UI            -->
+  <!-- ========================================== -->
+
+  <!-- Floating Chat Button -->
+  <button id="ai-chat-toggle" class="ai-chat-btn" title="Ask AI CFO">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+          </svg>
+          </button>
+
+          <!-- Chat Window (Initially Hidden) -->
+          <div id="ai-chat-window" class="ai-chat-window" style="display: none;">
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">
+                      <span class="ai-status-dot"></span>
+                            AI CFO Assistant
+                                </div>
+                                    <button id="ai-chat-close" class="ai-chat-close">&times;</button>
+                                      </div>
+                                        
+                                          <div id="ai-chat-messages" class="ai-chat-messages">
+                                              <!-- Default Welcome Message -->
+                                                  <div class="chat-msg bot">
+                                                        Hello! Main aapka AI CFO hoon. Aap mujhse total expense, highest cost, duplicate vendors, ya GST ITC loss ke baare mein pooch sakte hain.
+                                                            </div>
+                                                              </div>
+<!-- Quick Suggestion Chips -->
+<!-- Updated Quick Suggestion Chips -->
+<div id="ai-chat-chips" class="ai-chat-chips">
+  <button class="chat-chip" onclick="sendQuickQuery('Mera total monthly kharcha kitna hai?')">Total Spend</button>
+  <button class="chat-chip" onclick="sendQuickQuery('Sabse mehnga subscription kaunsa hai?')">Highest Cost</button>
+  <button class="chat-chip" onclick="sendQuickQuery('Kis department ka sabse zyada kharcha hai?')">Department Spend</button>
+  <button class="chat-chip" onclick="sendQuickQuery('Mera GST ITC loss kitna ho raha hai?')">GST Tax Loss</button>
+  <button class="chat-chip" onclick="sendQuickQuery('Koi duplicate subscription hai kya?')">Duplicates</button>
+  <button class="chat-chip" onclick="sendQuickQuery('Agle 7 din me kya renew hone wala hai?')">Renewals</button>
+  <button class="chat-chip" onclick="sendQuickQuery('Koi seat waste ho rahi hai kya?')">Idle Seats</button>
+  <button class="chat-chip" onclick="sendQuickQuery('Kis vendor ka price badha hai?')">Price Hikes</button>
+  <button class="chat-chip" onclick="sendQuickQuery('Mera financial summary report do')">Full Report</button>
+</div>
+                                                                <div class="ai-chat-input-area">
+                                                                    <input type="text" id="ai-chat-input" placeholder="Type your question..." autocomplete="off">
+                                                                        <button id="ai-chat-send">
+                                                                              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                                                      <line x1="22" y1="2" x2="11" y2="13"></line>
+                                                                                              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                                                                                    </svg>
+                                                                                                        </button>
+                                                                                                          </div>
+                                                                                                          </div>
+                                                                                                          <!-- ========================================== -->
+
+  <script src="app.js"></script>
+</body>
+</html>
